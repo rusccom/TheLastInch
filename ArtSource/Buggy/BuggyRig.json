@@ -1,0 +1,706 @@
+{
+ "body": {
+  "mesh": "SM_BuggyBody",
+  "location": [
+   -0.0,
+   -0.0,
+   0.0
+  ],
+  "rotation": [
+   -0.0,
+   0.0,
+   -0.707107,
+   0.707107
+  ]
+ },
+ "handwheel": {
+  "mesh": "SM_BuggyHandwheel",
+  "location": [
+   34.0,
+   -35.0,
+   114.6
+  ],
+  "rotation": [
+   -0.0,
+   0.0,
+   -0.707107,
+   0.707107
+  ]
+ },
+ "steering_axis": [
+  48.6,
+  -35.0,
+  120.6
+ ],
+ "driver_mount": [
+  -6.2,
+  -35.1,
+  -16.7
+ ],
+ "corners": [
+  {
+   "name": "FL",
+   "front": true,
+   "left": true,
+   "hub": [
+    113.0,
+    -96.6,
+    50.5
+   ],
+   "wheel": {
+    "mesh": "SM_Wheel_L",
+    "location": [
+     113.0,
+     -96.6,
+     50.5
+    ],
+    "rotation": [
+     -0.0,
+     0.0,
+     -0.707107,
+     0.707107
+    ]
+   },
+   "upright": {
+    "mesh": "SM_Upright_L",
+    "location": [
+     113.0,
+     -96.6,
+     50.5
+    ],
+    "rotation": [
+     -0.0,
+     0.0,
+     -0.707107,
+     0.707107
+    ]
+   },
+   "links": [
+    {
+     "mesh": "SM_Lower_L",
+     "location": [
+      113.0,
+      -40.5,
+      38.7
+     ],
+     "rotation": [
+      0.0,
+      -0.70574,
+      0.708471,
+      0.0
+     ],
+     "end": [
+      113.0,
+      -92.3,
+      38.9
+     ],
+     "stretch": false,
+     "hub_mounted": false
+    },
+    {
+     "mesh": "SM_Upper_L",
+     "location": [
+      113.0,
+      -48.0,
+      69.5
+     ],
+     "rotation": [
+      -0.0,
+      -0.760505,
+      0.649333,
+      0.0
+     ],
+     "end": [
+      113.0,
+      -94.0,
+      62.2
+     ],
+     "stretch": false,
+     "hub_mounted": false
+    },
+    {
+     "mesh": "SM_Tie_L",
+     "location": [
+      101.8,
+      -40.3,
+      51.2
+     ],
+     "rotation": [
+      0.0,
+      0.72514,
+      -0.688602,
+      0.0
+     ],
+     "end": [
+      101.8,
+      -86.7,
+      48.8
+     ],
+     "stretch": false,
+     "hub_mounted": false
+    },
+    {
+     "mesh": "SM_Damper_L",
+     "location": [
+      107.8,
+      -57.0,
+      104.1
+     ],
+     "rotation": [
+      -0.102227,
+      0.964945,
+      -0.240378,
+      0.025466
+     ],
+     "end": [
+      114.4,
+      -87.8,
+      44.8
+     ],
+     "stretch": false,
+     "hub_mounted": false
+    },
+    {
+     "mesh": "SM_Spring_L",
+     "location": [
+      107.8,
+      -57.0,
+      104.1
+     ],
+     "rotation": [
+      -0.102227,
+      0.964945,
+      -0.240378,
+      0.025466
+     ],
+     "end": [
+      114.4,
+      -87.8,
+      44.8
+     ],
+     "stretch": true,
+     "hub_mounted": false
+    },
+    {
+     "mesh": "SM_Piston_L",
+     "location": [
+      114.4,
+      -87.8,
+      44.8
+     ],
+     "rotation": [
+      -0.240378,
+      -0.025466,
+      0.102227,
+      0.964945
+     ],
+     "end": [
+      107.8,
+      -57.0,
+      104.1
+     ],
+     "stretch": false,
+     "hub_mounted": true
+    }
+   ]
+  },
+  {
+   "name": "FR",
+   "front": true,
+   "left": false,
+   "hub": [
+    113.0,
+    96.6,
+    50.5
+   ],
+   "wheel": {
+    "mesh": "SM_Wheel_R",
+    "location": [
+     113.0,
+     96.6,
+     50.5
+    ],
+    "rotation": [
+     -0.0,
+     0.0,
+     -0.707107,
+     0.707107
+    ]
+   },
+   "upright": {
+    "mesh": "SM_Upright_R",
+    "location": [
+     113.0,
+     96.6,
+     50.5
+    ],
+    "rotation": [
+     -0.0,
+     0.0,
+     -0.707107,
+     0.707107
+    ]
+   },
+   "links": [
+    {
+     "mesh": "SM_Lower_R",
+     "location": [
+      113.0,
+      40.5,
+      38.7
+     ],
+     "rotation": [
+      -0.70574,
+      -0.0,
+      0.0,
+      0.708471
+     ],
+     "end": [
+      113.0,
+      92.3,
+      38.9
+     ],
+     "stretch": false,
+     "hub_mounted": false
+    },
+    {
+     "mesh": "SM_Upper_R",
+     "location": [
+      113.0,
+      48.0,
+      69.5
+     ],
+     "rotation": [
+      -0.760505,
+      -0.0,
+      0.0,
+      0.649333
+     ],
+     "end": [
+      113.0,
+      94.0,
+      62.2
+     ],
+     "stretch": false,
+     "hub_mounted": false
+    },
+    {
+     "mesh": "SM_Tie_R",
+     "location": [
+      101.8,
+      40.3,
+      51.2
+     ],
+     "rotation": [
+      -0.72514,
+      -0.0,
+      0.0,
+      0.688602
+     ],
+     "end": [
+      101.8,
+      86.7,
+      48.8
+     ],
+     "stretch": false,
+     "hub_mounted": false
+    },
+    {
+     "mesh": "SM_Damper_R",
+     "location": [
+      107.8,
+      57.0,
+      104.1
+     ],
+     "rotation": [
+      -0.964945,
+      0.102227,
+      -0.025466,
+      0.240378
+     ],
+     "end": [
+      114.4,
+      87.8,
+      44.8
+     ],
+     "stretch": false,
+     "hub_mounted": false
+    },
+    {
+     "mesh": "SM_Spring_R",
+     "location": [
+      107.8,
+      57.0,
+      104.1
+     ],
+     "rotation": [
+      -0.964945,
+      0.102227,
+      -0.025466,
+      0.240378
+     ],
+     "end": [
+      114.4,
+      87.8,
+      44.8
+     ],
+     "stretch": true,
+     "hub_mounted": false
+    },
+    {
+     "mesh": "SM_Piston_R",
+     "location": [
+      114.4,
+      87.8,
+      44.8
+     ],
+     "rotation": [
+      -0.025466,
+      -0.240378,
+      0.964945,
+      0.102227
+     ],
+     "end": [
+      107.8,
+      57.0,
+      104.1
+     ],
+     "stretch": false,
+     "hub_mounted": true
+    }
+   ]
+  },
+  {
+   "name": "RL",
+   "front": false,
+   "left": true,
+   "hub": [
+    -114.0,
+    -96.6,
+    50.5
+   ],
+   "wheel": {
+    "mesh": "SM_Wheel_L",
+    "location": [
+     -114.0,
+     -96.6,
+     50.5
+    ],
+    "rotation": [
+     -0.0,
+     0.0,
+     -0.707107,
+     0.707107
+    ]
+   },
+   "upright": {
+    "mesh": "SM_Upright_L",
+    "location": [
+     -114.0,
+     -96.6,
+     50.5
+    ],
+    "rotation": [
+     -0.0,
+     0.0,
+     -0.707107,
+     0.707107
+    ]
+   },
+   "links": [
+    {
+     "mesh": "SM_Lower_L",
+     "location": [
+      -114.0,
+      -40.5,
+      38.7
+     ],
+     "rotation": [
+      0.0,
+      -0.70574,
+      0.708471,
+      0.0
+     ],
+     "end": [
+      -114.0,
+      -92.3,
+      38.9
+     ],
+     "stretch": false,
+     "hub_mounted": false
+    },
+    {
+     "mesh": "SM_Upper_L",
+     "location": [
+      -114.0,
+      -48.0,
+      69.5
+     ],
+     "rotation": [
+      -0.0,
+      -0.760505,
+      0.649333,
+      0.0
+     ],
+     "end": [
+      -114.0,
+      -94.0,
+      62.2
+     ],
+     "stretch": false,
+     "hub_mounted": false
+    },
+    {
+     "mesh": "SM_Tie_L",
+     "location": [
+      -125.2,
+      -40.3,
+      51.2
+     ],
+     "rotation": [
+      0.0,
+      0.72514,
+      -0.688602,
+      0.0
+     ],
+     "end": [
+      -125.2,
+      -86.7,
+      48.8
+     ],
+     "stretch": false,
+     "hub_mounted": false
+    },
+    {
+     "mesh": "SM_Damper_L",
+     "location": [
+      -119.2,
+      -57.0,
+      104.1
+     ],
+     "rotation": [
+      -0.102227,
+      0.964945,
+      -0.240378,
+      0.025466
+     ],
+     "end": [
+      -112.6,
+      -87.8,
+      44.8
+     ],
+     "stretch": false,
+     "hub_mounted": false
+    },
+    {
+     "mesh": "SM_Spring_L",
+     "location": [
+      -119.2,
+      -57.0,
+      104.1
+     ],
+     "rotation": [
+      -0.102227,
+      0.964945,
+      -0.240378,
+      0.025466
+     ],
+     "end": [
+      -112.6,
+      -87.8,
+      44.8
+     ],
+     "stretch": true,
+     "hub_mounted": false
+    },
+    {
+     "mesh": "SM_Piston_L",
+     "location": [
+      -112.6,
+      -87.8,
+      44.8
+     ],
+     "rotation": [
+      -0.240378,
+      -0.025466,
+      0.102227,
+      0.964945
+     ],
+     "end": [
+      -119.2,
+      -57.0,
+      104.1
+     ],
+     "stretch": false,
+     "hub_mounted": true
+    }
+   ]
+  },
+  {
+   "name": "RR",
+   "front": false,
+   "left": false,
+   "hub": [
+    -114.0,
+    96.6,
+    50.5
+   ],
+   "wheel": {
+    "mesh": "SM_Wheel_R",
+    "location": [
+     -114.0,
+     96.6,
+     50.5
+    ],
+    "rotation": [
+     -0.0,
+     0.0,
+     -0.707107,
+     0.707107
+    ]
+   },
+   "upright": {
+    "mesh": "SM_Upright_R",
+    "location": [
+     -114.0,
+     96.6,
+     50.5
+    ],
+    "rotation": [
+     -0.0,
+     0.0,
+     -0.707107,
+     0.707107
+    ]
+   },
+   "links": [
+    {
+     "mesh": "SM_Lower_R",
+     "location": [
+      -114.0,
+      40.5,
+      38.7
+     ],
+     "rotation": [
+      -0.70574,
+      -0.0,
+      0.0,
+      0.708471
+     ],
+     "end": [
+      -114.0,
+      92.3,
+      38.9
+     ],
+     "stretch": false,
+     "hub_mounted": false
+    },
+    {
+     "mesh": "SM_Upper_R",
+     "location": [
+      -114.0,
+      48.0,
+      69.5
+     ],
+     "rotation": [
+      -0.760505,
+      -0.0,
+      0.0,
+      0.649333
+     ],
+     "end": [
+      -114.0,
+      94.0,
+      62.2
+     ],
+     "stretch": false,
+     "hub_mounted": false
+    },
+    {
+     "mesh": "SM_Tie_R",
+     "location": [
+      -125.2,
+      40.3,
+      51.2
+     ],
+     "rotation": [
+      -0.72514,
+      -0.0,
+      0.0,
+      0.688602
+     ],
+     "end": [
+      -125.2,
+      86.7,
+      48.8
+     ],
+     "stretch": false,
+     "hub_mounted": false
+    },
+    {
+     "mesh": "SM_Damper_R",
+     "location": [
+      -119.2,
+      57.0,
+      104.1
+     ],
+     "rotation": [
+      -0.964945,
+      0.102227,
+      -0.025466,
+      0.240378
+     ],
+     "end": [
+      -112.6,
+      87.8,
+      44.8
+     ],
+     "stretch": false,
+     "hub_mounted": false
+    },
+    {
+     "mesh": "SM_Spring_R",
+     "location": [
+      -119.2,
+      57.0,
+      104.1
+     ],
+     "rotation": [
+      -0.964945,
+      0.102227,
+      -0.025466,
+      0.240378
+     ],
+     "end": [
+      -112.6,
+      87.8,
+      44.8
+     ],
+     "stretch": true,
+     "hub_mounted": false
+    },
+    {
+     "mesh": "SM_Piston_R",
+     "location": [
+      -112.6,
+      87.8,
+      44.8
+     ],
+     "rotation": [
+      -0.025466,
+      -0.240378,
+      0.964945,
+      0.102227
+     ],
+     "end": [
+      -119.2,
+      57.0,
+      104.1
+     ],
+     "stretch": false,
+     "hub_mounted": true
+    }
+   ]
+  }
+ ]
+}

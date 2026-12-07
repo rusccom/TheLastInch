@@ -1,0 +1,325 @@
+{
+ "AmberLamp": {
+  "base": [0.93, 0.64, 0.24, 1.0],
+  "metallic": 0.0,
+  "smoothness": 0.88,
+  "normal_scale": 1.0,
+  "emission": [0.35, 0.16, 0.02],
+  "clear_coat": 1.0,
+  "clear_coat_roughness": 0.05,
+  "dust": 0.0
+ },
+ "AxleSteel": {
+  "base": [0.68, 0.67, 0.65, 1.0],
+  "metallic": 1.0,
+  "smoothness": 0.78,
+  "normal_scale": 0.4,
+  "emission": [0.0, 0.0, 0.0],
+  "dust": 0.12,
+  "normal_map": {"file": "CoatingNormal.png", "tile": [1.0, 1.0]}
+ },
+ "Cage": {
+  "base": [1.0, 1.0, 1.0, 1.0],
+  "metallic": 0.35,
+  "smoothness": 0.48,
+  "normal_scale": 0.7,
+  "emission": [0.0, 0.0, 0.0],
+  "clear_coat": 0.15,
+  "clear_coat_roughness": 0.35,
+  "dust": 0.16,
+  "roughness_var": 0.3,
+  "micro_ao": 0.25,
+  "base_map": {"file": "TubeCoating.png", "tile": [1.0, 1.0]},
+  "normal_map": {"file": "CoatingNormal.png", "tile": [1.0, 1.0]}
+ },
+ "CanvasStitch": {
+  "base": [0.51, 0.45, 0.35, 1.0],
+  "metallic": 0.0,
+  "smoothness": 0.08,
+  "normal_scale": 1.0,
+  "emission": [0.0, 0.0, 0.0],
+  "dust": 0.12
+ },
+ "CargoWebbing": {
+  "base": [1.0, 1.0, 1.0, 1.0],
+  "metallic": 0.0,
+  "smoothness": 0.12,
+  "normal_scale": 1.0,
+  "emission": [0.0, 0.0, 0.0],
+  "dust": 0.14,
+  "roughness_var": 0.25,
+  "micro_ao": 0.3,
+  "base_map": {"file": "CargoWebbing.png", "tile": [1.0, 1.0]},
+  "normal_map": {"file": "CanvasWeave.png", "tile": [1.0, 1.0]}
+ },
+ "CaseShell": {
+  "base": [1.0, 1.0, 1.0, 1.0],
+  "metallic": 0.08,
+  "smoothness": 0.38,
+  "normal_scale": 0.75,
+  "emission": [0.0, 0.0, 0.0],
+  "dust": 0.16,
+  "roughness_var": 0.3,
+  "micro_ao": 0.25,
+  "base_map": {"file": "CaseShell.png", "tile": [1.0, 1.0]},
+  "normal_map": {"file": "CoatingNormal.png", "tile": [1.0, 1.0]}
+ },
+ "CoolingCore": {
+  "base": [0.18, 0.18, 0.17, 1.0],
+  "metallic": 0.75,
+  "smoothness": 0.42,
+  "normal_scale": 0.85,
+  "emission": [0.0, 0.0, 0.0],
+  "dust": 0.22,
+  "normal_map": {"file": "CoatingNormal.png", "tile": [1.0, 1.0]}
+ },
+ "DashRubber": {
+  "base": [0.21, 0.18, 0.15, 1.0],
+  "metallic": 0.0,
+  "smoothness": 0.22,
+  "normal_scale": 0.6,
+  "emission": [0.0, 0.0, 0.0],
+  "dust": 0.1,
+  "normal_map": {"file": "RubberNormal.png", "tile": [1.0, 1.0]}
+ },
+ "Dashboard": {
+  "base": [0.32, 0.3, 0.25, 1.0],
+  "metallic": 0.15,
+  "smoothness": 0.34,
+  "normal_scale": 0.8,
+  "emission": [0.0, 0.0, 0.0],
+  "dust": 0.1,
+  "normal_map": {"file": "CoatingNormal.png", "tile": [1.0, 1.0]}
+ },
+ "Dial": {
+  "base": [0.125, 0.15, 0.125, 1.0],
+  "metallic": 0.0,
+  "smoothness": 0.88,
+  "normal_scale": 1.0,
+  "emission": [0.0, 0.0, 0.0],
+  "clear_coat": 1.0,
+  "clear_coat_roughness": 0.04,
+  "dust": 0.0
+ },
+ "DustSteel": {
+  "base": [1.0, 1.0, 1.0, 1.0],
+  "metallic": 0.68,
+  "smoothness": 0.46,
+  "normal_scale": 0.8,
+  "emission": [0.0, 0.0, 0.0],
+  "dust": 0.26,
+  "roughness_var": 0.35,
+  "micro_ao": 0.25,
+  "base_map": {"file": "DustHardware.png", "tile": [1.0, 1.0]},
+  "normal_map": {"file": "CoatingNormal.png", "tile": [1.0, 1.0]}
+ },
+ "ExpeditionCanvas": {
+  "base": [1.0, 1.0, 1.0, 1.0],
+  "metallic": 0.0,
+  "smoothness": 0.1,
+  "normal_scale": 1.0,
+  "emission": [0.0, 0.0, 0.0],
+  "dust": 0.14,
+  "roughness_var": 0.25,
+  "micro_ao": 0.35,
+  "base_map": {"file": "ExpeditionCanvas.png", "tile": [1.0, 1.0]},
+  "normal_map": {"file": "CanvasWeave.png", "tile": [1.0, 1.0]}
+ },
+ "GaugeInk": {
+  "base": [0.78, 0.73, 0.59, 1.0],
+  "metallic": 0.0,
+  "smoothness": 0.3,
+  "normal_scale": 1.0,
+  "emission": [0.04, 0.035, 0.02],
+  "dust": 0.0
+ },
+ "InstrumentFace": {
+  "base": [0.16, 0.15, 0.125, 1.0],
+  "metallic": 0.0,
+  "smoothness": 0.65,
+  "normal_scale": 1.0,
+  "emission": [0.0, 0.0, 0.0],
+  "clear_coat": 0.6,
+  "clear_coat_roughness": 0.1,
+  "dust": 0.0
+ },
+ "OchrePaint": {
+  "base": [1.0, 1.0, 1.0, 1.0],
+  "metallic": 0.0,
+  "smoothness": 1.25,
+  "normal_scale": 0.85,
+  "emission": [0.0, 0.0, 0.0],
+  "clear_coat": 0.8,
+  "clear_coat_roughness": 0.12,
+  "dust": 0.1,
+  "base_map": {"file": "OchreEnamel.png", "tile": [1.0, 1.0]},
+  "normal_map": {"file": "PanelRelief.png", "tile": [1.0, 1.0]},
+  "metal_gloss_map": {"file": "PanelMetalGloss.png", "tile": [1.0, 1.0]}
+ },
+ "RedOptic": {
+  "base": [0.83, 0.1, 0.14, 1.0],
+  "metallic": 0.0,
+  "smoothness": 0.85,
+  "normal_scale": 1.0,
+  "emission": [2.2, 0.0066, 0.0198],
+  "clear_coat": 1.0,
+  "clear_coat_roughness": 0.05,
+  "dust": 0.0
+ },
+ "RunningLight": {
+  "base": [0.95, 0.91, 0.78, 1.0],
+  "metallic": 0.0,
+  "smoothness": 0.9,
+  "normal_scale": 1.0,
+  "emission": [1.2, 1.1, 0.85],
+  "clear_coat": 1.0,
+  "clear_coat_roughness": 0.04,
+  "dust": 0.0
+ },
+ "SandCasting": {
+  "base": [1.0, 1.0, 1.0, 1.0],
+  "metallic": 0.88,
+  "smoothness": 0.46,
+  "normal_scale": 0.9,
+  "emission": [0.0, 0.0, 0.0],
+  "dust": 0.25,
+  "roughness_var": 0.35,
+  "micro_ao": 0.3,
+  "base_map": {"file": "SandCasting.png", "tile": [1.0, 1.0]},
+  "normal_map": {"file": "CoatingNormal.png", "tile": [1.0, 1.0]}
+ },
+ "SealRubber": {
+  "base": [0.21, 0.18, 0.15, 1.0],
+  "metallic": 0.0,
+  "smoothness": 0.2,
+  "normal_scale": 0.6,
+  "emission": [0.0, 0.0, 0.0],
+  "dust": 0.14,
+  "normal_map": {"file": "RubberNormal.png", "tile": [1.0, 1.0]}
+ },
+ "Seat": {
+  "base": [1.0, 1.0, 1.0, 1.0],
+  "metallic": 0.0,
+  "smoothness": 0.18,
+  "normal_scale": 0.95,
+  "emission": [0.0, 0.0, 0.0],
+  "dust": 0.08,
+  "roughness_var": 0.25,
+  "micro_ao": 0.3,
+  "base_map": {"file": "SeatCloth.png", "tile": [1.0, 1.0]},
+  "normal_map": {"file": "SeatWeave.png", "tile": [1.0, 1.0]}
+ },
+ "SeatStitch": {
+  "base": [0.63, 0.58, 0.45, 1.0],
+  "metallic": 0.0,
+  "smoothness": 0.25,
+  "normal_scale": 1.0,
+  "emission": [0.0, 0.0, 0.0],
+  "dust": 0.06
+ },
+ "ShockRed": {
+  "base": [0.68, 0.12, 0.08, 1.0],
+  "metallic": 0.15,
+  "smoothness": 0.68,
+  "normal_scale": 0.45,
+  "emission": [0.0, 0.0, 0.0],
+  "clear_coat": 0.75,
+  "clear_coat_roughness": 0.12,
+  "dust": 0.12,
+  "normal_map": {"file": "CoatingNormal.png", "tile": [1.0, 1.0]}
+ },
+ "TailLamp": {
+  "base": [0.55, 0.09, 0.11, 1.0],
+  "metallic": 0.0,
+  "smoothness": 0.85,
+  "normal_scale": 1.0,
+  "emission": [0.55, 0.002, 0.005],
+  "clear_coat": 1.0,
+  "clear_coat_roughness": 0.05,
+  "dust": 0.0
+ },
+ "Tire": {
+  "base": [1.0, 1.0, 1.0, 1.0],
+  "metallic": 0.0,
+  "smoothness": 0.28,
+  "normal_scale": 1.15,
+  "emission": [0.0, 0.0, 0.0],
+  "dust": 0.3,
+  "roughness_var": 0.42,
+  "micro_ao": 0.35,
+  "base_map": {"file": "TrailRubber.png", "tile": [1.0, 1.0]},
+  "normal_map": {"file": "RubberNormal.png", "tile": [1.0, 1.0]}
+ },
+ "TireWall": {
+  "base": [1.0, 1.0, 1.0, 1.0],
+  "metallic": 0.0,
+  "smoothness": 0.32,
+  "normal_scale": 1.0,
+  "emission": [0.0, 0.0, 0.0],
+  "dust": 0.22,
+  "roughness_var": 0.38,
+  "micro_ao": 0.3,
+  "base_map": {"file": "Sidewall.png", "tile": [1.0, 1.0]},
+  "normal_map": {"file": "SidewallRelief.png", "tile": [1.0, 1.0]}
+ },
+ "WeldSteel": {
+  "base": [0.48, 0.46, 0.43, 1.0],
+  "metallic": 0.85,
+  "smoothness": 0.52,
+  "normal_scale": 0.85,
+  "emission": [0.0, 0.0, 0.0],
+  "dust": 0.18,
+  "normal_map": {"file": "CoatingNormal.png", "tile": [1.0, 1.0]}
+ },
+ "WheelDark": {
+  "base": [0.18, 0.175, 0.165, 1.0],
+  "metallic": 0.58,
+  "smoothness": 0.48,
+  "normal_scale": 0.75,
+  "emission": [0.0, 0.0, 0.0],
+  "dust": 0.24,
+  "normal_map": {"file": "CoatingNormal.png", "tile": [1.0, 1.0]}
+ },
+ "WheelRim": {
+  "base": [1.0, 1.0, 1.0, 1.0],
+  "metallic": 0.86,
+  "smoothness": 0.64,
+  "normal_scale": 0.8,
+  "emission": [0.0, 0.0, 0.0],
+  "dust": 0.22,
+  "roughness_var": 0.35,
+  "micro_ao": 0.3,
+  "base_map": {"file": "RimFinish.png", "tile": [1.0, 1.0]},
+  "normal_map": {"file": "CoatingNormal.png", "tile": [1.0, 1.0]}
+ },
+ "WheelWell": {
+  "base": [1.0, 1.0, 1.0, 1.0],
+  "metallic": 0.1,
+  "smoothness": 0.22,
+  "normal_scale": 0.85,
+  "emission": [0.0, 0.0, 0.0],
+  "dust": 0.32,
+  "roughness_var": 0.3,
+  "micro_ao": 0.35,
+  "base_map": {"file": "InnerLiner.png", "tile": [1.0, 1.0]},
+  "normal_map": {"file": "CoatingNormal.png", "tile": [1.0, 1.0]}
+ },
+ "DarkWebbing": {
+  "base": [0.27, 0.26, 0.22, 1.0],
+  "metallic": 0.0,
+  "smoothness": 0.14,
+  "normal_scale": 0.95,
+  "emission": [0.0, 0.0, 0.0],
+  "dust": 0.12,
+  "normal_map": {"file": "ScoutFabricTangent.png", "tile": [1.0, 1.0]}
+ },
+ "Graphite": {
+  "base": [0.21, 0.22, 0.21, 1.0],
+  "metallic": 0.45,
+  "smoothness": 0.48,
+  "normal_scale": 0.6,
+  "emission": [0.0, 0.0, 0.0],
+  "dust": 0.12,
+  "normal_map": {"file": "CoatingNormal.png", "tile": [1.0, 1.0]}
+ }
+}
