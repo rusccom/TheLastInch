@@ -1,0 +1,33 @@
+# Unreal Engine build & cache directories
+Binaries/
+Build/
+DerivedDataCache/
+Intermediate/
+Saved/
+
+# IDE & project files
+.vs/
+.vscode/
+.idea/
+*.sln
+*.suo
+*.opensdf
+*.opendb
+*.sdf
+*.VC.db
+*.xcodeproj
+*.xcworkspace
+
+# Python
+__pycache__/
+*.py[cod]
+
+# Blender auto-backups
+*.blend1
+*.blend2
+
+# OS & temporary files
+.DS_Store
+Thumbs.db
+*.tmp
+*.log
