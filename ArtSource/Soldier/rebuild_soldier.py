@@ -1,49 +1,41 @@
-"""Rebuild FieldScout.blend with realistic sculpted body/gear, fixed eyes, and 5 biomechanical animations,
-save FieldScout.blend, and export SK_FieldScout.fbx + AS_*.fbx for Unreal Engine 5.8.
-Run: blender -b FieldScout.blend --python rebuild_soldier.py
+"""Rebuild FieldScout.blend from TacticalSoldier.glb: bake PBR maps, rig, skin, animate 5 clips, export FBX.
+Run: blender -b --python ArtSource/Soldier/rebuild_soldier.py [-- --rebake]
 """
 import os
 import sys
 import bpy
 
-HERE = os.path.dirname(os.path.abspath(bpy.data.filepath))
+HERE = os.path.dirname(os.path.abspath(__file__))
 if HERE not in sys.path:
     sys.path.insert(0, HERE)
 
-from soldier_body import build_boots, build_shirt, build_trousers, fix_eye_uvs, relax_gloves
-from soldier_gear import build_carrier, build_helmet, build_webbing
+import soldier_bake
 from soldier_ik import clear_pose, rest_info
 from soldier_poses import CLIPS, build_all
+from soldier_rig import build_rig
+from soldier_skin import bind_and_refine
 
 EXPORT = os.path.join(HERE, "Export")
 ANIMS = os.path.join(EXPORT, "Anims")
+MAIN_BLEND = os.path.join(HERE, "FieldScout.blend")
 
 
-def rebuild_character_meshes(arm):
-    clear_pose(arm)
-    if arm.animation_data:
-        arm.animation_data.action = None
-    bpy.context.view_layer.update()
-    fix_eye_uvs()
-    relax_gloves()
-    build_helmet(arm)
-    build_shirt(arm)
-    build_trousers(arm)
-    build_boots(arm)
-    build_carrier(arm)
-    build_webbing(arm)
-    print("Rebuilt realistic tactical FieldScout body, helmet, carrier, pouches, boots, eyes & gloves")
+def ensure_base_mesh(force_rebake):
+    need_bake = force_rebake or not os.path.exists(soldier_bake.BASE_BLEND)
+    if need_bake or not os.path.exists(os.path.join(soldier_bake.SURFACES, "Soldier_ORM.png")):
+        soldier_bake.build_base()
+    bpy.ops.wm.open_mainfile(filepath=soldier_bake.BASE_BLEND)
+    return bpy.data.objects["SoldierMesh"]
 
 
-def export_bind_mesh(arm):
+def export_bind_mesh(arm, mesh_obj):
     clear_pose(arm)
     if arm.animation_data:
         arm.animation_data.action = None
     bpy.context.view_layer.update()
     bpy.ops.object.select_all(action="DESELECT")
     arm.select_set(True)
-    for m in (o for o in bpy.data.objects if o.type == "MESH"):
-        m.select_set(True)
+    mesh_obj.select_set(True)
     bpy.context.view_layer.objects.active = arm
     bpy.ops.export_scene.fbx(
         filepath=os.path.join(EXPORT, "SK_FieldScout.fbx"),
@@ -74,15 +66,19 @@ def export_clip(arm, name, f_end):
 
 
 def main():
-    arm = bpy.data.objects["FieldScoutRig"]
-    rebuild_character_meshes(arm)
+    force_rebake = "--rebake" in sys.argv
+    mesh_obj = ensure_base_mesh(force_rebake)
+    arm = build_rig()
+    bind_and_refine(mesh_obj, arm)
     build_all(arm, rest_info(arm))
-    bpy.ops.wm.save_mainfile()
-    os.makedirs(ANIMS, exist_ok=True)
     bpy.context.scene.render.fps = 30
-    export_bind_mesh(arm)
+    os.makedirs(ANIMS, exist_ok=True)
+    bpy.ops.wm.save_as_mainfile(filepath=MAIN_BLEND)
+    export_bind_mesh(arm, mesh_obj)
     for name, f_end in CLIPS:
         export_clip(arm, name, f_end)
+    print("SOLDIER_REBUILD_OK")
 
 
-main()
+if __name__ == "__main__":
+    main()

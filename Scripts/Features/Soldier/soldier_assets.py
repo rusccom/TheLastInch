@@ -1,4 +1,4 @@
-"""FieldScout skeletal asset builder: imports SK_FieldScout, 5 AnimSequences, and spawns ASoldierCharacter."""
+"""FieldScout skeletal asset builder: imports SK_FieldScout, 5 AnimSequences, and spawns/updates ASoldierCharacter."""
 import os
 import unreal
 from Features import project
@@ -13,7 +13,7 @@ CAPSULE_HALF_H = 90.0
 
 
 def build():
-    """Rebuild SK_FieldScout, its 10 PBR materials, and 5 AnimSequences; returns {'mesh', 'skeleton', 'clips'}."""
+    """Rebuild SK_FieldScout, M_Soldier/MI_Soldier, and 5 AnimSequences; returns {'mesh', 'skeleton', 'clips'}."""
     if unreal.EditorAssetLibrary.does_directory_exist(CONTENT):
         unreal.EditorAssetLibrary.delete_directory(CONTENT)
     surfaces = soldier_materials.build()
@@ -81,10 +81,12 @@ def import_anim(file_path, skeleton):
 
 def dress_skeletal(mesh, surfaces):
     slots = list(mesh.get_editor_property("materials"))
+    default_mat = surfaces.get("Soldier")
     for slot in slots:
         key = str(slot.get_editor_property("material_slot_name"))
-        if key in surfaces:
-            slot.set_editor_property("material_interface", surfaces[key])
+        mat = surfaces.get(key, default_mat)
+        if mat:
+            slot.set_editor_property("material_interface", mat)
     mesh.set_editor_property("materials", slots)
     unreal.EditorAssetLibrary.save_loaded_asset(mesh)
 
@@ -99,15 +101,20 @@ def make_clips_struct(clips):
     return struct
 
 
+def apply_to_character(scout, assets):
+    scout.set_editor_property("clips", make_clips_struct(assets["clips"]))
+    scout.mesh.set_skeletal_mesh_asset(assets["mesh"])
+    scout.mesh.set_anim_instance_class(unreal.SoldierAnim)
+    scout.mesh.set_animation_mode(unreal.AnimationMode.ANIMATION_BLUEPRINT, True)
+
+
 def place(assets, ground_pos, yaw, auto_possess=True):
     """Spawn playable ASoldierCharacter standing on ground_pos (cm), facing yaw (deg)."""
     actors = unreal.get_editor_subsystem(unreal.EditorActorSubsystem)
     pos = unreal.Vector(ground_pos.x, ground_pos.y, ground_pos.z + CAPSULE_HALF_H)
     scout = actors.spawn_actor_from_class(unreal.SoldierCharacter, pos, unreal.Rotator(roll=0, pitch=0, yaw=yaw))
     scout.set_actor_label("FieldScout")
-    scout.mesh.set_skeletal_mesh_asset(assets["mesh"])
-    scout.mesh.set_anim_instance_class(unreal.SoldierAnim)
-    scout.set_editor_property("clips", make_clips_struct(assets["clips"]))
+    apply_to_character(scout, assets)
     if auto_possess:
         scout.set_editor_property("auto_possess_player", unreal.AutoReceiveInput.PLAYER0)
     return scout
