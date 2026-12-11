@@ -18,13 +18,9 @@ ASSETS = (
     ("squash", "SM_RefSquashVine.fbx", False),
     ("boulder_a", "SM_RefBoulderA.fbx", True),
     ("boulder_b", "SM_RefBoulderB.fbx", True),
-    ("poppy", "SM_RefPoppyCluster.fbx", False),
     ("lupine", "SM_RefLupineCluster.fbx", False),
     ("sprout", "SM_RefSprout.fbx", False),
     ("clod", "SM_RefClodPebble.fbx", True),
-    ("grass", "SM_RefGrassTuft.fbx", False),
-    ("clover", "SM_RefCloverPatch.fbx", False),
-    ("twig", "SM_RefTwig.fbx", True),
 )
 
 

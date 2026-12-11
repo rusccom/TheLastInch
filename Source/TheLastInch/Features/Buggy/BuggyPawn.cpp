@@ -15,6 +15,7 @@
 #include "Features/Buggy/BuggyWheel.h"
 #include "Features/Buggy/WheelDust.h"
 #include "Features/Camera/TrailCamera.h"
+#include "Features/Foliage/FoliageBender.h"
 #include "GameFramework/PlayerController.h"
 #include "GameFramework/SpringArmComponent.h"
 #include "Materials/MaterialInstanceDynamic.h"
@@ -81,6 +82,7 @@ void ABuggyPawn::BuildStations()
 	}
 	Dynamics = CreateDefaultSubobject<UBuggyDynamics>(TEXT("Dynamics"));
 	Dust = CreateDefaultSubobject<UWheelDust>(TEXT("Dust"));
+	Bender = CreateDefaultSubobject<UFoliageBender>(TEXT("Bender"));
 }
 
 void ABuggyPawn::BuildCamera()
@@ -118,6 +120,7 @@ void ABuggyPawn::BeginPlay()
 	for (UBuggyWheel* Wheel : Stations) Wheel->Hang(Hull);
 	Dynamics->Bind(Hull, Stations);
 	Dust->Bind(Stations);
+	Bender->Bind(Frame, Stations);
 	FBuggyBalance::Settle(*Hull, Frame->GetRelativeTransform().TransformPosition(CentreOfMass), Stations);
 	Trail->Follow(Frame, Boom, true);
 }
@@ -249,6 +252,7 @@ void ABuggyPawn::ResetUpright()
 		Wheel->Rest();
 	}
 	if (Dynamics) Dynamics->Reset();
+	if (Bender) Bender->Reset();
 }
 
 float ABuggyPawn::GetSpeed() const

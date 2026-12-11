@@ -74,20 +74,29 @@ def build_moss_boulder(name, radii, seed):
 
 def build_poppy_cluster():
     reset_scene()
-    obj = make_obj("SM_RefPoppyCluster", ("RefStem", "RefPoppy", "RefPoppyCenter"))
+    obj = make_obj("SM_RefPoppyCluster", ("RefPoppyStem", "RefPoppy", "RefPoppyCenter"))
     bm = bmesh.new()
+    bm.loops.layers.uv.verify()
+    uv_root = bm.loops.layers.uv.new("StalkRoot")
     rng = random.Random(55)
+    ts = [i / 9.0 for i in range(10)]
     for k in range(5):
-        ox, oy = rng.uniform(-0.85, 0.85), rng.uniform(-0.85, 0.85)
-        h = rng.uniform(2.8, 4.4)
-        lean_x, lean_y = rng.uniform(-0.35, 0.35), rng.uniform(-0.35, 0.35)
-        pts = [(ox + lean_x * (t * t), oy + lean_y * (t * t), -0.1 + t * h) for t in (0.0, 0.35, 0.7, 1.0)]
-        add_stem(bm, pts, [0.055, 0.044, 0.036, 0.028], segs=7, mat_idx=0)
+        ox, oy = rng.uniform(-0.55, 0.55), rng.uniform(-0.55, 0.55)
+        h = rng.uniform(2.2, 3.3)
+        lean_x, lean_y = rng.uniform(-0.26, 0.26), rng.uniform(-0.26, 0.26)
+        pts = [(ox + lean_x * (t * t), oy + lean_y * (t * t), -0.1 + t * h) for t in ts]
+        radii = [0.056 - 0.026 * t for t in ts]
+        before = set(bm.faces)
+        add_stem(bm, pts, radii, segs=7, mat_idx=0)
         top = Vector(pts[-1])
         add_ribbed_fruit(bm, top + Vector((0, 0, 0.14)), (0.16, 0.16, 0.13), mat_idx=2, segs_u=12, segs_v=8)
         for p_idx in range(4):
             add_curved_leaf(bm, top, (44.0 + rng.uniform(-6, 6), 0.0, p_idx * 90.0 + k * 19.0),
                             (0.88, 0.92), (-0.28, 0.24, 0.05), mat_idx=1)
+        for f in bm.faces:
+            if f not in before:
+                for lp in f.loops:
+                    lp[uv_root].uv = (ox, 1.0 + oy)
     bake_ao_and_export(bm, obj, "SM_RefPoppyCluster.fbx")
 
 

@@ -4,38 +4,54 @@ import random
 import unreal
 from Maps.Garden import garden_scene
 
-# (key, count, min_dist_m, scale_range, dz_m, collide, tilt_mode, max_wp)
+# (key, count, min_dist_m, scale_range, dz_m, collide, tilt_mode, max_wp, layer)
 PLANT_SPECS = (
-    ("tomato", 18, 7.2, (0.92, 1.28), -0.35, True, "upright", 0.06),
-    ("squash", 16, 6.8, (0.88, 1.24), -0.25, True, "slope", 0.06),
-    ("carrot", 20, 4.6, (0.85, 1.22), -0.45, True, "carrot", 0.08),
-    ("chard", 22, 4.2, (0.88, 1.32), -0.25, True, "upright", 0.12),
-    ("poppy", 32, 3.0, (0.90, 1.30), -0.25, False, "upright", 0.16),
-    ("lupine", 28, 3.0, (0.92, 1.32), -0.25, False, "upright", 0.16),
-    ("lettuce_g", 26, 3.2, (0.88, 1.48), -0.18, False, "slope", 0.16),
-    ("lettuce_r", 20, 3.2, (0.85, 1.40), -0.18, False, "slope", 0.16),
+    ("tomato", 16, 7.2, (0.92, 1.28), -0.35, True, "upright", 0.06, "big"),
+    ("squash", 14, 6.8, (0.88, 1.24), -0.25, True, "slope", 0.06, "big"),
+    ("mushroom", 10, 5.4, (0.78, 1.25), -0.20, True, "upright", 0.16, "big"),
+    ("carrot", 18, 4.8, (0.85, 1.22), -0.45, True, "carrot", 0.08, "big"),
+    ("chard", 18, 4.4, (0.88, 1.32), -0.25, True, "upright", 0.12, "big"),
+    ("gnarled_twig", 12, 6.2, (0.82, 1.18), -0.16, True, "slope", 0.32, "floor"),
+    ("fallen_leaf", 14, 5.4, (0.78, 1.18), -0.06, True, "slope", 0.30, "floor"),
+    ("acorn", 16, 3.8, (0.82, 1.18), -0.10, True, "slope", 0.34, "floor"),
+    ("bottle_cap", 2, 14.0, (0.95, 1.05), -0.10, True, "slope", 0.34, "floor"),
+    ("grass_ribbon", 42, 3.8, (0.80, 1.25), -0.20, False, "upright", 0.22, "soft"),
+    ("micro_poppy", 32, 3.4, (0.85, 1.20), -0.20, False, "upright", 0.22, "soft"),
+    ("lupine", 24, 3.4, (0.92, 1.32), -0.25, False, "upright", 0.20, "soft"),
+    ("lettuce_g", 20, 3.4, (0.88, 1.48), -0.18, False, "slope", 0.20, "soft"),
+    ("lettuce_r", 16, 3.4, (0.85, 1.40), -0.18, False, "slope", 0.20, "soft"),
 )
 
 
 def populate(field, meshes, rocks, mossy, terrain_fns):
-    """Distribute climbable mossy 4K boulders + all 8 Garden plant species across 72m x 72m."""
+    """Distribute climbable mossy 4K boulders + ant-scale landmarks and flora across 72m x 72m."""
     sample_fn, slope_fn = terrain_fns
     rng = random.Random(808)
-    used = [(x, y, 2.8) for _, x, y, *_ in garden_scene.HERO_PLACEMENTS]
-    place_boulders(rng, used, rocks, mossy, terrain_fns)
+    big = [(x, y, 2.8) for _, x, y, *_ in garden_scene.HERO_PLACEMENTS]
+    place_boulders(rng, big, rocks, mossy, terrain_fns)
     place_trail_boulders(rng, rocks, mossy, terrain_fns)
+    buckets = {"big": big, "floor": [], "soft": []}
     for spec in PLANT_SPECS:
-        xfs = pick_spots(rng, used, sample_fn, slope_fn, spec)
+        xfs = pick_spots(rng, buckets, sample_fn, slope_fn, spec)
         key, collide = spec[0], spec[5]
         if xfs and key in meshes:
             field.add_instances(meshes[key], xfs, collide)
             unreal.log(f"Garden flora: {len(xfs)} x {key} (collide={collide})")
 
 
-def clear_of(x, y, radius, used):
+def clear_of(x, y, radius, used, factor=0.55):
     if math.hypot(x + 5.6, y - 0.15) < 3.4 or math.hypot(x + 13.2, y + 0.75) < 4.8:
         return False
-    return all(math.hypot(x - ux, y - uy) >= (radius + ur) * 0.55 for ux, uy, ur in used)
+    return all(math.hypot(x - ux, y - uy) >= (radius + ur) * factor for ux, uy, ur in used)
+
+
+def clear_layered(x, y, radius, buckets, layer):
+    if layer == "big":
+        return clear_of(x, y, radius, buckets["big"], 0.55)
+    trunk_gap = 2.0 if layer == "floor" else 1.5
+    if not clear_of(x, y, trunk_gap, buckets["big"], 0.42):
+        return False
+    return clear_of(x, y, radius, buckets[layer], 0.65)
 
 
 def make_rot(rng, tilt_mode, slope_fn, xy):
@@ -48,16 +64,16 @@ def make_rot(rng, tilt_mode, slope_fn, xy):
     return unreal.Rotator(roll=rng.uniform(-5.0, 5.0), pitch=rng.uniform(-5.0, 5.0), yaw=yaw)
 
 
-def pick_spots(rng, used, sample_fn, slope_fn, spec):
-    _, count, min_d, sc_rng, dz_m, _, tilt_mode, max_wp = spec
+def pick_spots(rng, buckets, sample_fn, slope_fn, spec):
+    _, count, min_d, sc_rng, dz_m, _, tilt_mode, max_wp, layer = spec
     out, tries = [], 0
-    while len(out) < count and tries < count * 50:
+    while len(out) < count and tries < count * 80:
         tries += 1
         x, y = rng.uniform(-32.5, 32.5), rng.uniform(-32.5, 32.5)
         z, wp, _, _ = sample_fn(x, y)
-        if wp > max_wp or not clear_of(x, y, min_d, used):
+        if wp > max_wp or not clear_layered(x, y, min_d, buckets, layer):
             continue
-        used.append((x, y, min_d))
+        buckets[layer].append((x, y, min_d))
         sc = rng.uniform(*sc_rng)
         rot = make_rot(rng, tilt_mode, slope_fn, (x, y))
         out.append(unreal.Transform(unreal.Vector(x * 100.0, y * 100.0, (z + dz_m) * 100.0), rot, unreal.Vector(sc, sc, sc)))

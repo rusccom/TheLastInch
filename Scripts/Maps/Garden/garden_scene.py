@@ -7,6 +7,24 @@ REF_SUN = unreal.Rotator(roll=0.0, pitch=-27.0, yaw=205.0)
 
 # (mesh_key, x_m, y_m, dz_m, rot_deg(r,p,y), scale)
 HERO_PLACEMENTS = (
+    # Sculpted 6-petal silk poppy directly on trail ahead of buggy for instant 3D bend interaction
+    ("micro_poppy", -8.0, 0.55, -0.08, (0, 0, 28), 0.92),
+    # Production ant-scale landmarks framing the starting trail & hero vista (1 real cm = 1 UE metre)
+    ("bottle_cap", -3.8, -1.65, -0.08, (7, -9, 38), 1.00),
+    ("acorn", 0.4, 2.25, -0.10, (0, 6, -42), 1.05),
+    ("acorn", -10.5, 2.60, -0.08, (0, -8, 125), 0.92),
+    ("mushroom", 6.6, -2.95, -0.15, (0, 0, -25), 1.05),
+    ("mushroom", 11.8, 1.85, -0.15, (0, 0, 140), 1.18),
+    ("fallen_leaf", -6.4, 4.10, -0.16, (14, -6, -24), 0.96),
+    ("fallen_leaf", 8.4, 0.65, -0.08, (-3, 4, 18), 0.92),
+    ("gnarled_twig", -1.2, 4.85, -0.12, (5, -8, 16), 1.00),
+    ("gnarled_twig", 12.6, -2.40, -0.18, (0, 6, 72), 0.95),
+    # Towering 10-15m arching wild grass ribbons framing the embankments (true ant-scale canopy)
+    ("grass_ribbon", -11.8, 5.20, -0.15, (0, 0, -35), 0.95),
+    ("grass_ribbon", -4.6, -5.60, -0.15, (0, 0, 62), 1.05),
+    ("grass_ribbon", 3.2, 5.80, -0.15, (0, 0, -115), 1.10),
+    ("grass_ribbon", 9.4, -6.40, -0.15, (0, 0, 40), 1.15),
+    ("grass_ribbon", 15.2, 3.60, -0.15, (0, 0, -155), 1.10),
     # Foreground left embankment: row of 5 giant carrots protruding out of dark soil bank
     ("carrot", -11.4, -3.55, -0.35, (18, 4, 10), 1.05),
     ("carrot", -9.6, -3.85, -0.35, (16, -5, -18), 0.96),
@@ -14,9 +32,9 @@ HERO_PLACEMENTS = (
     ("carrot", -6.1, -4.35, -0.35, (15, -3, -12), 0.88),
     ("carrot", -13.2, -3.80, -0.35, (20, 5, 40), 1.12),
     # Mid-left arching tomato trees with hanging glossy red & green tomato clusters over the left fork
-    ("tomato", -3.2, -2.55, -0.20, (0, 0, -25), 0.95),
+    ("tomato", -3.2, -3.45, -0.20, (0, 0, -25), 0.95),
     ("tomato", 1.8, -4.40, -0.20, (0, 0, 18), 1.05),
-    ("tomato", 6.8, -5.60, -0.20, (0, 0, -45), 1.10),
+    ("tomato", 6.8, -5.80, -0.20, (0, 0, -45), 1.10),
     ("tomato", 12.2, -6.20, -0.20, (0, 0, 32), 1.12),
     ("tomato", 17.5, -5.00, -0.20, (0, 0, -15), 1.18),
     # Central raised mossy island: mossy river boulders, giant ruby-stalk Swiss Chard & curly green/red lettuce
@@ -31,20 +49,20 @@ HERO_PLACEMENTS = (
     ("lettuce_r", 2.95, 0.10, -0.08, (0, 0, 65), 0.95),
     ("lettuce_r", 4.35, -0.95, -0.08, (0, 0, 195), 0.85),
     # Foreground right embankment: cascading squash vines with glowing palmate canopy, golden blossom & striped gourd
-    ("squash", -4.8, 3.65, -0.10, (0, 0, -18), 1.08),
-    ("squash", -9.2, 4.35, -0.10, (0, 0, 12), 1.02),
-    ("squash", -0.6, 5.25, -0.10, (0, 0, -35), 0.94),
-    # Upper-right sunlit wildflower ridge: mossy boulders, scarlet poppies & tall purple lupine spires
+    ("squash", -4.8, 3.85, -0.10, (0, 0, -18), 1.08),
+    ("squash", -9.2, 4.55, -0.10, (0, 0, 12), 1.02),
+    ("squash", -0.6, 5.45, -0.10, (0, 0, -35), 0.94),
+    # Upper-right sunlit wildflower ridge: mossy boulders, sculpted poppies & tall purple lupine spires
     ("boulder_a", 9.6, 4.35, -0.18, (3, 6, -18), 1.25),
     ("boulder_b", 7.4, 3.65, -0.16, (-4, 4, 42), 0.95),
     ("boulder_b", 13.8, 7.60, -0.18, (2, -5, 88), 1.15),
-    ("poppy", 9.2, 3.25, -0.10, (0, 0, 15), 1.05),
-    ("poppy", 11.4, 5.20, -0.10, (0, 0, 72), 1.12),
-    ("poppy", 13.6, 4.40, -0.10, (0, 0, 140), 1.00),
-    ("poppy", 15.8, 6.80, -0.10, (0, 0, 210), 1.15),
-    ("poppy", 10.6, 7.60, -0.10, (0, 0, 35), 0.98),
-    ("poppy", 14.2, 10.2, -0.10, (0, 0, 110), 1.15),
-    ("poppy", 18.0, 11.8, -0.10, (0, 0, 225), 1.20),
+    ("micro_poppy", 9.2, 3.25, -0.10, (0, 0, 15), 1.05),
+    ("micro_poppy", 11.4, 5.20, -0.10, (0, 0, 72), 1.12),
+    ("micro_poppy", 13.6, 4.40, -0.10, (0, 0, 140), 1.00),
+    ("micro_poppy", 15.8, 6.80, -0.10, (0, 0, 210), 1.15),
+    ("micro_poppy", 10.6, 7.60, -0.10, (0, 0, 35), 0.98),
+    ("micro_poppy", 14.2, 10.2, -0.10, (0, 0, 110), 1.15),
+    ("micro_poppy", 18.0, 11.8, -0.10, (0, 0, 225), 1.20),
     ("lupine", 12.2, 5.80, -0.10, (0, 0, 20), 1.08),
     ("lupine", 14.4, 6.40, -0.10, (0, 0, 95), 1.15),
     ("lupine", 16.5, 8.20, -0.10, (0, 0, 165), 1.10),
@@ -62,8 +80,8 @@ HERO_PLACEMENTS = (
     ("carrot", -14.5, -6.5, -0.35, (16, 0, -25), 1.20),
     ("squash", 22.0, 4.5, -0.10, (0, 0, 115), 1.25),
     ("chard", 16.5, -2.2, -0.12, (0, 0, 75), 1.15),
-    ("poppy", 19.5, 2.2, -0.10, (0, 0, 105), 1.15),
-    ("poppy", 22.0, 9.5, -0.10, (0, 0, 185), 1.20),
+    ("micro_poppy", 19.5, 2.2, -0.10, (0, 0, 105), 1.15),
+    ("micro_poppy", 22.0, 9.5, -0.10, (0, 0, 185), 1.20),
 )
 
 

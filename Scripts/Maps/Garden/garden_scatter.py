@@ -1,21 +1,18 @@
-"""Dense full-map instanced micro-scatter across 72m x 72m: ALL stones active to suspension, twigs/grass non-colliding."""
+"""Ant-scale instanced ground micro-scatter across 72m x 72m: gravel pebbles, cobbles, and freshly-germinated seedlings."""
 import math
 import random
 import unreal
 
 
 def populate(meshes, scanned_rocks, sample_fn):
-    """Every stone (small FlatPebble & medium Cobble) collides for suspension; twigs/grass/clover/sprouts do not."""
+    """True ant-scale floor: colliding gravel & cobbles plus sparse 2-leaf seedlings (no fake lawn grass or mini twigs)."""
     actors = unreal.get_editor_subsystem(unreal.EditorActorSubsystem)
     field = actors.spawn_actor_from_class(unreal.ScatterField, unreal.Vector(0, 0, 0), unreal.Rotator())
     field.set_actor_label("Garden ecosystem")
     rng = random.Random(404)
-    add_layer(field, scanned_rocks["FlatPebble"], rock_spots(rng, sample_fn, (380, (0.16, 0.44), -0.02)), True)
-    add_layer(field, scanned_rocks["Cobble"], cobble_spots(rng, sample_fn, (140, (0.32, 0.78), -0.06)), True)
-    add_layer(field, meshes["twig"], trail_spots(rng, sample_fn, (170, (0.45, 1.20), -0.02)), False)
-    add_layer(field, meshes["grass"], bank_spots(rng, sample_fn, (650, (0.65, 1.55), -0.06)), False)
-    add_layer(field, meshes["clover"], moss_spots(rng, sample_fn, (280, (0.70, 1.55), -0.04)), False)
-    add_layer(field, meshes["sprout"], trail_spots(rng, sample_fn, (180, (0.65, 1.35), -0.03)), False)
+    add_layer(field, scanned_rocks["FlatPebble"], rock_spots(rng, sample_fn, (420, (0.18, 0.48), -0.02)), True)
+    add_layer(field, scanned_rocks["Cobble"], cobble_spots(rng, sample_fn, (160, (0.34, 0.82), -0.06)), True)
+    add_layer(field, meshes["sprout"], trail_spots(rng, sample_fn, (90, (0.85, 1.45), -0.03)), False)
     return field
 
 
@@ -59,11 +56,3 @@ def cobble_spots(rng, sample_fn, spec):
 
 def trail_spots(rng, sample_fn, spec):
     return sample_filtered(rng, sample_fn, spec, lambda wp, wb, wm: 0.16 <= wp <= 0.88)
-
-
-def bank_spots(rng, sample_fn, spec):
-    return sample_filtered(rng, sample_fn, spec, lambda wp, wb, wm: wp < 0.28 and (wb + wm) > 0.62)
-
-
-def moss_spots(rng, sample_fn, spec):
-    return sample_filtered(rng, sample_fn, spec, lambda wp, wb, wm: wp < 0.24 and wm > 0.24)

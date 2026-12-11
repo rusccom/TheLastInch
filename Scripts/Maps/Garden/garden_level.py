@@ -7,6 +7,7 @@ from Features.Atmosphere import fx_materials
 from Features.Buggy import buggy_assets
 from Features.Editor import level_rebuild
 from Features.GardenPlants import plant_collision, ref_library
+from Features.MicroProps import micro_library
 from Features.Rocks import garden_rocks
 from Features.Soldier import soldier_assets
 from Maps.Garden import garden_flora, garden_paths as paths, garden_scatter, garden_scene
@@ -53,8 +54,10 @@ def spawn_hero(key, meshes, rocks, mossy, spec):
         actor.static_mesh_component.set_collision_profile_name("BlockAll")
         return actor
     actor = spawn_mesh(meshes[key], (x_m, y_m, dz_m), (*rot, sc), f"{key}_{idx}")
-    profile = "BlockAll" if plant_collision.is_solid(key) else "NoCollision"
+    profile = "BlockAll" if (plant_collision.is_solid(key) or micro_library.is_solid(key)) else "NoCollision"
     actor.static_mesh_component.set_collision_profile_name(profile)
+    if key in ("micro_poppy", "grass_ribbon"):
+        actor.static_mesh_component.set_bounds_scale(2.0)
     return actor
 
 
@@ -71,6 +74,7 @@ def place_actors(actors):
 def dress(_world):
     fx_materials.build()
     meshes = ref_library.build()
+    meshes.update(micro_library.build())
     rocks, mossy = garden_rocks.ensure_scanned_rocks()
     garden_scene.dress_summer_sky()
     actors = unreal.get_editor_subsystem(unreal.EditorActorSubsystem)

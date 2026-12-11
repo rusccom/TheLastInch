@@ -12,6 +12,7 @@ class UBuggyWheel;
 class UCameraComponent;
 class UEnhancedInputLocalPlayerSubsystem;
 class UEnhancedPlayerInput;
+class UFoliageBender;
 class UMaterialInstanceDynamic;
 class USpringArmComponent;
 class UStaticMeshComponent;
@@ -98,6 +99,9 @@ private:
 
 	UPROPERTY(VisibleAnywhere, Category = "Buggy")
 	TObjectPtr<UWheelDust> Dust;
+
+	UPROPERTY(VisibleAnywhere, Category = "Buggy")
+	TObjectPtr<UFoliageBender> Bender;
 
 	UPROPERTY(VisibleAnywhere, Category = "Camera")
 	TObjectPtr<USpringArmComponent> Boom;
